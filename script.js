@@ -9,7 +9,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 /* ---------- Content. rotY: turn a model 180° (Math.PI) if one ever faces backwards. ---------- */
 const CARS = {
-  Ferrari:     {n:'LaFerrari', y:2013, t:'Hybrid fire from Maranello.',      s:'6.3 L V12 + electric · about 963 hp · over 350 km/h', file:['models/laferrari-part1.bin','models/laferrari-part2.bin'], bytes:26992068, rotY:0},
+  Ferrari:     {n:'LaFerrari', y:2013, t:'Hybrid fire from Maranello.',      s:'6.3 L V12 + electric · about 963 hp · over 350 km/h', file:'models/laferrari.glb', bytes:21705788, rotY:0},
   Lamborghini: {n:'Veneno',    y:2013, t:'A road car shaped like a jet.',    s:'6.5 L V12 · about 740 hp · about 355 km/h',            file:'models/veneno.glb', bytes:14318604, rotY:0},
   McLaren:     {n:'P1',        y:2013, t:'Hybrid power, track-bred.',        s:'3.8 L twin-turbo V8 + electric · about 903 hp · about 350 km/h', file:'models/p1.glb', bytes:12189328, rotY:0}
 };
