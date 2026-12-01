@@ -7,7 +7,7 @@ A 3D car showroom: a dust sheet is pulled off a Ferrari LaFerrari, Lamborghini V
 2. Go to **Settings > Pages**, set the source to **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 3. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
-Uploading in the browser works because every file is under GitHub's 25 MB upload limit. The Ferrari model is stored as two parts (`laferrari.glb.001` and `.002`) and the page joins them when it loads.
+Uploading in the browser works because every file is under GitHub's 25 MB upload limit (the largest, `models/laferrari.glb`, is about 21 MB).
 
 ## Run locally
 Browsers block models and ES modules opened straight from disk, so use a server:
