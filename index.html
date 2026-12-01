@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Ferrari, Lamborghini and McLaren hypercars unveiled in 3D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%8E%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concours – Rediscover the classics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,500;1,300&family=Barlow:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="gl" aria-label="3D car under a dust sheet"></canvas>
+  <header>
+    <div class="logo">CONCOURS</div>
+    <div class="sub">Ferrari, Lamborghini and McLaren icons, shown under sheet.</div>
+    <nav aria-label="Marques" id="nav"></nav>
+  </header>
+  <div class="head"><div class="kick" id="kick">Rediscover</div><h1 class="cls" id="title">the Classics</h1></div>
+  <div class="year" id="year" aria-hidden="true"></div>
+  <button class="cta" id="cta" disabled>Loading 0%</button>
+  <div class="foot">
+    <p class="hint" id="hint">Pull off the cover, then drag to look around.</p>
+    <div class="info"><div class="tag" id="tag">Three cars. One unveiling each.</div><p class="spec" id="spec">Pick a marque at the top right.</p></div>
+  </div>
+</main>
+<script type="module" src="script.js"></script>
+<script>if(location.protocol==="file:")document.getElementById("cta").textContent="Open via GitHub Pages or a local server (see README)"</script>
+</body>
+</html>
