@@ -9,7 +9,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 /* ---------- Content. rotY: turn a model 180° (Math.PI) if one ever faces backwards. ---------- */
 const CARS = {
-  Ferrari:     {n:'LaFerrari', y:2013, t:'Hybrid fire from Maranello.',      s:'6.3 L V12 + electric · about 963 hp · over 350 km/h', file:['models/laferrari.glb.001','models/laferrari.glb.002'], bytes:26992068, rotY:0},
+  Ferrari:     {n:'LaFerrari', y:2013, t:'Hybrid fire from Maranello.',      s:'6.3 L V12 + electric · about 963 hp · over 350 km/h', file:['models/laferrari-part1.bin','models/laferrari-part2.bin'], bytes:26992068, rotY:0},
   Lamborghini: {n:'Veneno',    y:2013, t:'A road car shaped like a jet.',    s:'6.5 L V12 · about 740 hp · about 355 km/h',            file:'models/veneno.glb', bytes:14318604, rotY:0},
   McLaren:     {n:'P1',        y:2013, t:'Hybrid power, track-bred.',        s:'3.8 L twin-turbo V8 + electric · about 903 hp · about 350 km/h', file:'models/p1.glb', bytes:12189328, rotY:0}
 };
@@ -30,11 +30,11 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x060606);
 scene.fog = new THREE.FogExp2(0x060606, 0.045);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.3;
+scene.environmentIntensity = 0.45;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.55, 0.9);
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.5, 1.1);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -48,12 +48,12 @@ const tubes = [[7.5,-3,9,-0.2],[6,-1,10,0.1],[6.5,2.5,6,1.0],[8.5,3.5,5,-0.55]].
   const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, len), tubeMat);
   m.position.set(-10, y, z); m.rotation.x = a; scene.add(m); return m;
 });
-const spot = new THREE.SpotLight(0xffffff, 420, 40, 0.5, 0.7, 1.6);
+const spot = new THREE.SpotLight(0xffffff, 170, 40, 0.5, 0.7, 1.6);
 spot.position.set(-6, 9, -5); spot.target.position.set(0, 0, 0);
 spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0004;
 scene.add(spot, spot.target);
-const amber = new THREE.PointLight(0xc28a4a, 45, 22, 1.6); amber.position.set(2, 0.4, 7); scene.add(amber);
-const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(-5, 4, -6); scene.add(rim);
+const amber = new THREE.PointLight(0xc28a4a, 20, 22, 1.6); amber.position.set(2, 0.4, 7); scene.add(amber);
+const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(-5, 4, -6); scene.add(rim);
 const headlights = [-0.6, 0.6].map(x => {
   const l = new THREE.SpotLight(0xfff1d0, 0, 18, 0.5, 0.6, 1.5);
   l.position.set(x, 0.55, LEN/2 - 0.3); l.target.position.set(x, 0, 9); scene.add(l, l.target); return l;
@@ -153,7 +153,7 @@ function buildCloth(entry) {
     const fold = hh > 0.05 ? 0.025*Math.sin(x*8 + z*3)*Math.sin(z*6 - x*2) : 0;
     p.setXYZ(i, x, Math.max(0.012, hh + 0.025 + fold), z);
   }
-  const mat = new THREE.MeshStandardMaterial({color:0xc4bfb4, roughness:0.97, side:THREE.DoubleSide, transparent:true});
+  const mat = new THREE.MeshStandardMaterial({color:0x9d988e, roughness:0.97, side:THREE.DoubleSide, transparent:true});
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true;
   m.userData.base = p.array.slice(); m.userData.zr = [box.min.z - pad, box.max.z + pad];
   m.geometry.computeVertexNormals();
@@ -183,7 +183,7 @@ async function show(name, auto) {
   $('year').textContent = CARS[name].y;
   const cta = $('cta'); cta.disabled = true; cta.textContent = cache[name] ? 'Pull off the cover' : 'Loading 0%';
   canvas.classList.add('swap'); await new Promise(r => setTimeout(r, 380));
-  let entry; try { entry = await loadCar(name); } catch (e) { cta.textContent = 'Could not load model (open the site over http or GitHub Pages)'; console.error(e); return; }
+  let entry; try { entry = await loadCar(name); } catch (e) { cta.textContent = 'Could not load ' + name + ': ' + String(e && e.message || e).slice(0, 80); console.error(e); return; }
   if (my !== token) return;
   if (cur) scene.remove(cur); if (cloth) { scene.remove(cloth); cloth.geometry.dispose(); }
   cur = entry.car; scene.add(cur); headlights.forEach(l => l.intensity = 0);
@@ -218,7 +218,7 @@ renderer.setAnimationLoop(now => {
     peel(cloth, prog);
     const k = prog < 0.5 ? 4*prog**3 : 1 - Math.pow(-2*prog + 2, 3)/2;   // ease in-out cubic
     tmp.copy(poseB).multiplyScalar(aspectK); pos.copy(camStart).lerp(tmp, k); camera.position.copy(pos); camera.lookAt(target);
-    headlights.forEach(l => l.intensity = 90*clamp((prog - 0.5)*2, 0, 1));
+    headlights.forEach(l => l.intensity = 40*clamp((prog - 0.5)*2, 0, 1));
     if (prog >= 1) { scene.remove(cloth); phase = 'done'; controls.target.copy(target); controls.enabled = true; controls.update(); }
   } else controls.update();
   if (flicker > 0) { flicker -= 0.016; const on = Math.floor(flicker*14) % 3 !== 0 || flicker < 0.15; tubeMat.color.setScalar(on ? 3 : 0.2); } else tubeMat.color.setScalar(3);
